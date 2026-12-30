@@ -77,6 +77,20 @@ test('Static & Edge discovery: /sitemap.xml includes all 6 hreflang languages (e
   assert.match(xml, /\?pantalla=ubicacion/);
 });
 
+test('Static & Edge UX polish: GET /favicon.svg and GET /favicon.ico return 200 image/svg+xml emerald tropical leaf/villa emblem', async () => {
+  for (const iconPath of ['/favicon.svg', '/favicon.ico']) {
+    const res = await handleEdgeRequest(new Request(`${BASE_URL}${iconPath}`));
+    assert.equal(res.status, 200, `${iconPath} must return 200 to prevent browser console 404`);
+    assert.match(res.headers.get('content-type') || '', /image\/svg\+xml/i);
+    assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
+    const svg = await res.text();
+    assert.match(svg, /^<svg[\s>]/);
+    assert.match(svg, /#064e3b/i);
+    assert.match(svg, /#065f46/i);
+    assert.match(svg, /#faf8f5/i);
+  }
+});
+
 test('is-agentic 95+ Content Negotiation: Accept: text/markdown and /*.md return 6-language Markdown overview with Vary: Accept', async () => {
   const resHeader = await handleEdgeRequest(
     new Request(`${BASE_URL}/`, {
