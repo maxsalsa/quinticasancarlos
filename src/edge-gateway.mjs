@@ -288,6 +288,13 @@ export function computeTextToMarkupRatio(html) {
   return Buffer.byteLength(visibleText, 'utf8') / Buffer.byteLength(html, 'utf8');
 }
 
+export const QUINTICA_FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="quinTICA San Carlos">
+  <rect width="64" height="64" rx="16" fill="#064e3b"/>
+  <rect x="4" y="4" width="56" height="56" rx="13" fill="#065f46" stroke="#faf8f5" stroke-opacity="0.32" stroke-width="1.5"/>
+  <path d="M14 33 L32 18 L50 33 V49 H38 V38 H26 V49 H14 Z" fill="#faf8f5"/>
+  <path d="M32 11 C41 11 48 16 50 24 C42 24 36 20 32 11 Z" fill="#faf8f5" fill-opacity="0.9"/>
+</svg>`;
+
 /**
  * Generates semantic SSR/Static HTML for quinTICA San Carlos (`>= 8%` visible text-to-markup ratio)
  * using the official emerald `#064e3b` + volcanic stone `#faf8f5` theme and Position Zero JSON-LD.
@@ -303,6 +310,7 @@ export function renderSemanticHomeHtml() {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>quinTICA San Carlos | Casita Privada con Piscina en La Fortuna, Costa Rica (0% Comisión)</title>
 <meta name="description" content="Reserva directa 0% comisión OTA en quinTICA San Carlos, Residencial Ecoquintas (seguridad 24/7), Ruta 142, El Tanque de La Fortuna. Piscina privada, 3 habitaciones A/C, 2 baños, hasta 10 huéspedes, desde ₡80 000/noche vía SINPE Móvil." />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="canonical" href="https://www.quinticasancarlos.com/" />
 <link rel="llms-txt" href="https://www.quinticasancarlos.com/llms.txt" />
 <link rel="alternate" hreflang="es" href="https://www.quinticasancarlos.com/?lang=es" />
@@ -468,6 +476,16 @@ export async function handleEdgeRequest(request, env = {}) {
       headers: buildSecurityHeaders({
         'Content-Type': 'application/xml; charset=utf-8',
         'Cache-Control': 'public, max-age=3600, s-maxage=86400'
+      })
+    });
+  }
+
+  if (pathname === '/favicon.svg' || pathname === '/favicon.ico') {
+    return new Response(QUINTICA_FAVICON_SVG, {
+      status: 200,
+      headers: buildSecurityHeaders({
+        'Content-Type': 'image/svg+xml; charset=utf-8',
+        'Cache-Control': 'public, max-age=86400, s-maxage=604800'
       })
     });
   }
