@@ -1,0 +1,14 @@
+{
+  "name": "@bds-devs/quinticasancarlos-kaizen",
+  "version": "1.0.0",
+  "description": "Zero-dependency ($0/month) Edge Gateway, is-agentic 95+ Content Negotiation, Gemini Helium Interactions v1 6-Language Concierge & %PDF-1.4 SINPE Voucher / Ecoquintas Gate Pass Suite for quinTICA San Carlos (https://www.quinticasancarlos.com)",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "UNLICENSED"
+}

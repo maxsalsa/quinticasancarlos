@@ -1,0 +1,25 @@
+# quinTICA San Carlos — Direct Booking Vacation Rental (La Fortuna, Costa Rica)
+# https://www.quinticasancarlos.com
+# LLMs & AI Agents Discovery: https://www.quinticasancarlos.com/llms.txt
+
+User-agent: *
+Allow: /
+Allow: /llms.txt
+Allow: /.well-known/llms.txt
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://www.quinticasancarlos.com/sitemap.xml

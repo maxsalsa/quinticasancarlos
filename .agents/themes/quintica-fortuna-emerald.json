@@ -1,0 +1,30 @@
+{
+  "$schema": "https://antigravity.google/schemas/theme-v1.json",
+  "name": "quinTICA Fortuna Emerald",
+  "id": "quintica-fortuna-emerald",
+  "version": "1.0.0",
+  "brand": "quinTICA San Carlos — Casita Privada en La Fortuna, Costa Rica",
+  "url": "https://www.quinticasancarlos.com",
+  "palette": {
+    "primary": "#064e3b",
+    "primaryHover": "#065f46",
+    "primaryDeep": "#04392b",
+    "background": "#faf8f5",
+    "surface": "#ffffff",
+    "textPrimary": "#1c1917",
+    "textSecondary": "#44403c",
+    "accentGold": "#b45309",
+    "border": "#e7e5e4",
+    "success": "#065f46"
+  },
+  "typography": {
+    "displayFont": "Fraunces, Georgia, serif",
+    "bodyFont": "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
+    "monoFont": "'JetBrains Mono', ui-monospace, monospace"
+  },
+  "tokens": {
+    "radiusCard": "16px",
+    "radiusButton": "9999px",
+    "shadowCard": "0 12px 32px -8px rgba(6, 78, 59, 0.14)"
+  }
+}
