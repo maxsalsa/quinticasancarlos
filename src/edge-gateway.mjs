@@ -11,6 +11,7 @@
  * - Endpoints for Gemini Helium 6-language Concierge (`POST /api/concierge`) and SINPE `%PDF-1.4` Voucher (`POST /api/voucher`)
  */
 
+import { UI_CSS, renderTopNav, renderBookingSections, resolveLang, WEB_MANIFEST, NIGHTLY_RATE_CRC } from './site-ui.mjs';
 import { askFortunaConcierge, SUPPORTED_LANGUAGES } from './gemini-fortuna-concierge.mjs';
 import {
   verifySinpeWebhook,
@@ -301,10 +302,10 @@ export const QUINTICA_FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" vie
  *
  * @returns {string}
  */
-export function renderSemanticHomeHtml() {
+export function renderSemanticHomeHtml(lang = 'es') {
   const jsonLdString = JSON.stringify(POSITION_ZERO_JSON_LD);
   return `<!DOCTYPE html>
-<html lang="es">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -330,12 +331,14 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.25}
 section{background:#fff;padding:1.25rem 1.5rem;margin:1rem 0;border-radius:14px;border:1px solid #e7e5e4}
 a{color:var(--emerald);font-weight:600}
 header a{color:#ecfdf5}
+${UI_CSS}
 </style>
 <script type="application/ld+json">${jsonLdString}</script>
 </head>
 <body>
 <div id="root">
-<header>
+${renderTopNav(lang)}
+<header id="contenido">
   <span class="badge">Reserva Directa Oficial · 0% Comisiones Airbnb / Booking</span>
   <h1>quinTICA San Carlos — Casita Privada en Residencial Ecoquintas, La Fortuna</h1>
   <p>Disfrute una casa vacacional completa y privada con piscina exclusiva e iluminada en <strong>Residencial Ecoquintas, Ruta 142, El Tanque de La Fortuna, San Carlos, Alajuela, Zona Norte, Costa Rica</strong> (Código Postal 21007 · GPS 10.47842, -84.62931). Atención directa por la <strong>Familia Hernández Salazar</strong> al WhatsApp y teléfono <a href="tel:+50671500682">+506 7150-0682</a>.</p>
@@ -353,7 +356,7 @@ header a{color:#ecfdf5}
     </ul>
   </section>
 
-  <section aria-labelledby="ubicacion">
+  <section id="ubicacion-s" aria-labelledby="ubicacion">
     <h2 id="ubicacion">Distancias Reales a los Mejores Atractivos de La Fortuna y Volcán Arenal</h2>
     <p>Nuestra ubicación en El Tanque de La Fortuna sobre la Ruta Nacional 142 permite desplazarse rápidamente sin presas hacia los principales parques naturales, aguas termales y aventuras de San Carlos: el Aeropuerto de La Fortuna se encuentra a solo 3 minutos (2 km), el centro gastronómico y parque central de La Fortuna a 10 minutos (7 km), la majestuosa Catarata Río Fortuna a 18 minutos (12 km), el Parque Nacional Volcán Arenal y complejos de aguas termales volcánicas a 15–22 minutos, y los Puentes Colgantes Místico Arenal a 28 minutos.</p>
     <p>Explore nuestras secciones interactivas: <a href="/?pantalla=fotos">Galería de Fotos Reales</a> · <a href="/?pantalla=reservar">Calendario y Reserva Directa</a> · <a href="/?pantalla=ubicacion">Mapa GPS en Ecoquintas</a> · <a href="/llms.txt">Guía Abierta para Asistentes IA (llms.txt)</a>.</p>
@@ -379,6 +382,7 @@ header a{color:#ecfdf5}
     <h3>How close is quinTICA San Carlos to Arenal Volcano, La Fortuna Waterfall, and hot springs?</h3>
     <p>Located along paved Route 142 in El Tanque de La Fortuna, quinTICA San Carlos sits three minutes from La Fortuna Airport, ten minutes from downtown restaurants, eighteen minutes from La Fortuna Waterfall, twenty minutes from Arenal Volcano National Park and thermal hot springs, and twenty-eight minutes from Mistico Hanging Bridges.</p>
   </section>
+${renderBookingSections(lang)}
 </main>
 <footer>
   <p>© quinTICA San Carlos · Familia Hernández Salazar · Residencial Ecoquintas, El Tanque de La Fortuna, San Carlos, Alajuela, Costa Rica (21007) · Privacidad protegida conforme a la Ley N.° 8968 (PRODHAB).</p>
@@ -488,6 +492,54 @@ export async function handleEdgeRequest(request, env = {}) {
         'Cache-Control': 'public, max-age=86400, s-maxage=604800'
       })
     });
+  }
+
+  if (pathname === '/manifest.webmanifest') {
+    return new Response(JSON.stringify(WEB_MANIFEST, null, 2), {
+      status: 200,
+      headers: buildSecurityHeaders({
+        'Content-Type': 'application/manifest+json; charset=utf-8',
+        'Cache-Control': 'public, max-age=86400, s-maxage=604800'
+      })
+    });
+  }
+
+  // Instant %PDF-1.4 pre-voucher (SINPE reference pending) for browser download
+  if (pathname === '/api/pre-voucher' && (method === 'GET' || method === 'HEAD')) {
+    const q = url.searchParams;
+    const clean = (v) => String(v ?? '').replace(/[^\d-]/g, '').slice(0, 10);
+    const checkInDate = clean(q.get('checkIn'));
+    const checkOutDate = clean(q.get('checkOut'));
+    const nights = checkInDate && checkOutDate
+      ? Math.max(1, Math.round((Date.parse(checkOutDate) - Date.parse(checkInDate)) / 864e5) || 1)
+      : 1;
+    try {
+      const { pdfBuffer, sha256Seal } = generateQuinticaVoucherPdf({
+        reservationId: `PRE-${checkInDate || 'TBD'}`,
+        sinpeReference: 'PENDIENTE',
+        guestName: 'Pre-voucher (pendiente de confirmacion)',
+        guestId: '',
+        guestsCount: Number.parseInt(q.get('guests') || '2', 10),
+        checkInDate,
+        checkOutDate,
+        nights,
+        amountCRC: nights * NIGHTLY_RATE_CRC
+      });
+      return new Response(pdfBuffer, {
+        status: 200,
+        headers: buildSecurityHeaders({
+          'Content-Type': 'application/pdf',
+          'Content-Disposition': 'attachment; filename="quintica-pre-voucher.pdf"',
+          'X-Quintica-Sha256': sha256Seal,
+          'Cache-Control': 'no-store'
+        })
+      });
+    } catch (err) {
+      return new Response(
+        JSON.stringify({ ok: false, error: err instanceof Error ? err.message : 'Invalid pre-voucher data' }),
+        { status: 400, headers: buildSecurityHeaders({ 'Content-Type': 'application/json; charset=utf-8' }) }
+      );
+    }
   }
 
   // 2. Health endpoint
@@ -609,10 +661,12 @@ export async function handleEdgeRequest(request, env = {}) {
       });
     }
 
-    const html = renderSemanticHomeHtml();
+    const pageLang = resolveLang(request);
+    const html = renderSemanticHomeHtml(pageLang);
     return new Response(html, {
       status: 200,
       headers: buildSecurityHeaders({
+        'Content-Language': pageLang,
         'Content-Type': 'text/html; charset=utf-8',
         'Cache-Control': 'public, max-age=1800, s-maxage=3600'
       })
