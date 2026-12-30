@@ -1,0 +1,41 @@
+# quinTICA San Carlos — Casita Privada en La Fortuna, Costa Rica
+
+> Plataforma oficial de reserva directa (0% comisiones OTA — $0 cargos Airbnb/Booking) para **quinTICA San Carlos**, casa vacacional privada con piscina exclusiva dentro de **Residencial Ecoquintas** (seguridad y aguja 24/7), El Tanque de La Fortuna, San Carlos, Alajuela, Zona Norte, Costa Rica (`21007`, GPS `10.47842, -84.62931`), operada directamente por **Familia Hernández Salazar** (`+506 7150-0682`).
+
+## Datos Clave Verificados (Direct Booking Facts)
+
+- **Sitio Oficial:** https://www.quinticasancarlos.com
+- **Ubicación:** Residencial Ecoquintas, Ruta 142, El Tanque de La Fortuna, San Carlos, Alajuela, Costa Rica (`postalCode: 21007`, `10.47842, -84.62931`)
+- **Operadores Directos:** Familia Hernández Salazar · WhatsApp / Teléfono: `+506 7150-0682`
+- **Tipo de Propiedad:** Casa completa privada (`VacationRental` / `House`) en condominio cerrado con aguja y guarda 24/7 (ingreso con identificación registrada)
+- **Capacidad y Distribución:** Hasta `10` huéspedes máximo · `3` habitaciones con aire acondicionado · `2` baños completos
+- **Amenidades Exclusivas:** Piscina privada con fuente iluminada, rancho BBQ con parrilla, cocina equipada completa, lavadora y secadora, Wi-Fi fibra óptica de alta velocidad, parqueo privado seguro
+- **Horarios:** Check-in `15:00` (`3:00 PM`) · Check-out `11:00` (`11:00 AM`)
+- **Tarifas Directas (0% comisión OTA):** Desde `₡80 000 / noche` (pago directo por **SINPE Móvil** o transferencia bancaria con comprobante oficial `%PDF-1.4` y pase de aguja Ecoquintas)
+- **Idiomas Soportados (6):** `es` (Español CR), `en` (English), `fr` (Français), `pt` (Português), `de` (Deutsch), `zh` (中文)
+
+## Distancias a Atractivos de La Fortuna & Volcán Arenal
+
+- **Centro de La Fortuna:** ~7 km (8–10 minutos por Ruta 142 pavimentada)
+- **Aeropuerto de La Fortuna (FON) en El Tanque:** ~2 km (3 minutos)
+- **Catarata Río Fortuna:** ~12 km (18 minutos)
+- **Parque Nacional Volcán Arenal & Aguas Termales (Tabacón / Baldi / EcoTermales / Kalambu):** 12–19 km (15–22 minutos)
+- **Místico Arenal Hanging Bridges Park:** ~23 km (28 minutos)
+
+## Resúmenes Multilingües (6 Languages)
+
+- **ES (Español CR):** Alquiler vacacional directo sin comisiones en Residencial Ecoquintas, El Tanque de La Fortuna. Casa privada para hasta 10 personas, 3 cuartos con A/C, 2 baños, piscina privada con fuente, rancho BBQ, seguridad 24/7, desde ₡80 000/noche vía SINPE Móvil.
+- **EN (English):** Commission-free direct-booking private vacation house in gated Residencial Ecoquintas (24/7 guardhouse), La Fortuna, Costa Rica. Private pool with fountain, 3 A/C bedrooms, 2 bathrooms, sleeps up to 10 guests, BBQ ranch, Wi-Fi, from ₡80 000/night (`15:00` check-in, `11:00` check-out).
+- **FR (Français):** Maison de vacances privée en réservation directe (0% commission OTA) à Residencial Ecoquintas (sécurité 24h/24), La Fortuna, Costa Rica. Piscine privée, 3 chambres climatisées, 2 salles de bain, jusqu'à 10 personnes, espace BBQ, dès ₡80 000/nuit.
+- **PT (Português):** Casa de temporada privada com reserva direta (0% comissão) no condomínio fechado Residencial Ecoquintas (portaria 24h), La Fortuna, Costa Rica. Piscina privativa com fonte, 3 quartos com ar-condicionado, 2 banheiros, até 10 hóspedes, churrasqueira BBQ, a partir de ₡80 000/noite.
+- **DE (Deutsch):** Privates Ferienhaus mit Direktbuchung (0% OTA-Gebühren) in der bewachten Wohnanlage Residencial Ecoquintas (24/7 Sicherheitsdienst), La Fortuna, Costa Rica. Privater Pool, 3 klimatisierte Schlafzimmer, 2 Bäder, bis zu 10 Gäste, BBQ-Rancho, ab ₡80 000/Nacht.
+- **ZH (中文):** 哥斯达黎加拉福图纳（La Fortuna）Ecoquintas 24小时门禁社区独栋度假屋官方直订（0%平台佣金）。配备专属私人泳池、3间空调卧室、2间全卫、烧烤凉亭与高速Wi-Fi，最多入住10人，每晚 ₡80 000 起（入住 `15:00`，退房 `11:00`）。
+
+## Navegación y Endpoints Oficiales
+
+- [Inicio y Resumen de la Casita](https://www.quinticasancarlos.com/): Vista principal, disponibilidad, clima en vivo de La Fortuna y reserva directa.
+- [Galería de Fotos Verificadas](https://www.quinticasancarlos.com/?pantalla=fotos): Fotografías reales de la piscina privada, habitaciones A/C, rancho BBQ y jardines.
+- [Calendario y Reserva Directa SINPE](https://www.quinticasancarlos.com/?pantalla=reservar): Cotización transparente desde `₡80 000 / noche` sin recargos ocultos.
+- [Ubicación y Cómo Llegar (Ruta 142)](https://www.quinticasancarlos.com/?pantalla=ubicacion): Mapa GPS (`10.47842, -84.62931`) en Residencial Ecoquintas, El Tanque de La Fortuna.
+- [Mapa del Sitio Multilingüe XML](https://www.quinticasancarlos.com/sitemap.xml): Sitemap con etiquetas `hreflang` en `es`, `en`, `fr`, `pt`, `de`, `zh` y `x-default`.
+- [Estado del Gateway Edge & Concierge IA](https://www.quinticasancarlos.com/api/health): Telemetría JSON de salud del servicio.
