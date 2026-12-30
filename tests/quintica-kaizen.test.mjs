@@ -467,3 +467,51 @@ test('Edge API routes & Vercel entrypoint: /api/health, POST /api/concierge, POS
   assert.ok(pdfBytes.startsWith('%PDF-1.4\n'));
 });
 
+
+import { WEB_MANIFEST, UI_LANGS } from '../src/site-ui.mjs';
+
+const hdr = (accept, lang) => ({ Accept: accept, ...(lang ? { 'Accept-Language': lang } : {}) });
+
+test('/manifest.webmanifest is served natively with exact PWA brand fields and matches public/ copy', async () => {
+  const res = await handleEdgeRequest(new Request(`${BASE_URL}/manifest.webmanifest`));
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /application\/manifest\+json/);
+  const m = await res.json();
+  assert.equal(m.theme_color, '#065F46');
+  assert.equal(m.background_color, '#04392B');
+  assert.equal(m.lang, 'es-CR');
+  assert.equal(m.start_url, '/?source=pwa');
+  const file = JSON.parse(await fs.readFile(new URL('../public/manifest.webmanifest', import.meta.url), 'utf8'));
+  assert.deepEqual(file, WEB_MANIFEST);
+});
+
+test('Home has 6-language switcher, localized nav via ?lang= and Accept-Language, calculator, B2B ACOT and is-agentic headers', async () => {
+  assert.deepEqual([...UI_LANGS], ['es', 'en', 'fr', 'pt', 'de', 'zh']);
+  const res = await handleEdgeRequest(new Request(`${BASE_URL}/`, { headers: hdr('text/html') }));
+  const html = await res.text();
+  for (const l of UI_LANGS) assert.ok(html.includes(`>${l.toUpperCase()}</a>`), l);
+  assert.match(html, /id="calc"/);
+  assert.match(html, /ACOT/);
+  assert.match(html, /\+506 7150-0682/);
+  assert.match(html, /max="10"/);
+  assert.match(html, /piscina privada exclusiva con cascada en piedra verde/i);
+  assert.match(html, /5 min del aeropuerto FON/);
+  assert.match(res.headers.get('link') || '', /llms-txt/);
+  assert.match(res.headers.get('vary') || '', /Accept-Language/);
+  const zh = await handleEdgeRequest(new Request(`${BASE_URL}/?lang=zh`, { headers: hdr('text/html') }));
+  assert.match(await zh.text(), /<html lang="zh">[\s\S]*直接预订/);
+  const de = await handleEdgeRequest(new Request(`${BASE_URL}/`, { headers: hdr('text/html', 'de-DE,de;q=0.9,en;q=0.4') }));
+  assert.equal(de.headers.get('content-language'), 'de');
+  assert.match(await de.text(), /<html lang="de">[\s\S]*Direkt buchen/);
+});
+
+test('/api/pre-voucher returns a %PDF-1.4 download and rejects > 10 guests', async () => {
+  const ok = await handleEdgeRequest(new Request(`${BASE_URL}/api/pre-voucher?checkIn=2027-02-01&checkOut=2027-02-04&guests=6`));
+  assert.equal(ok.status, 200);
+  assert.equal(ok.headers.get('content-type'), 'application/pdf');
+  const buf = Buffer.from(await ok.arrayBuffer());
+  assert.equal(buf.subarray(0, 8).toString(), '%PDF-1.4');
+  assert.match(buf.toString('latin1'), /%%EOF\s*$/);
+  const bad = await handleEdgeRequest(new Request(`${BASE_URL}/api/pre-voucher?guests=11`));
+  assert.equal(bad.status, 400);
+});

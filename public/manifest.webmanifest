@@ -1,0 +1,19 @@
+{
+  "name": "quinTICA San Carlos",
+  "short_name": "quinTICA",
+  "description": "Reserva directa 0% comisión — casa privada con piscina en Ecoquintas, La Fortuna.",
+  "lang": "es-CR",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#065F46",
+  "background_color": "#04392B",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
