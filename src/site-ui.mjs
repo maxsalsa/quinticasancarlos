@@ -2,6 +2,8 @@
  * Zero-dependency UI pieces for quinTICA San Carlos: 6-language nav/switcher, stay calculator,
  * B2B ACOT block, and PWA manifest.
  */
+import { BDS_TURNSTILE_SITEKEY } from './turnstile.mjs';
+
 export const UI_LANGS = Object.freeze(['es', 'en', 'fr', 'pt', 'de', 'zh']);
 export const LANG_LABELS = Object.freeze({ es: 'Español', en: 'English', fr: 'Français', pt: 'Português', de: 'Deutsch', zh: '中文' });
 export const WHATSAPP_NUMBER = '50671500682';
@@ -71,7 +73,7 @@ export function renderBookingSections(lang = 'es') {
   const f = (id, label, attrs) => `<label for="${id}">${label}</label><input id="${id}" name="${id}" ${attrs} />`;
   const diff = `<section aria-labelledby="dif-h"><h2 id="dif-h">quinTICA San Carlos</h2><p lang="es">Piscina privada exclusiva con cascada en piedra verde y cabaña privada de madera en Residencial Ecoquintas, El Tanque de La Fortuna, a 15 min de aguas termales, Catarata Río La Fortuna y Volcán Arenal, a 5 min del aeropuerto FON. Hasta 10 huéspedes, 3 hab. A/C, 2 baños, rancho BBQ, desde ₡80,000/noche.</p></section>\n`;
   return diff + `<section id="reservar" class="calc" aria-labelledby="calc-h"><h2 id="calc-h">${t.calc}</h2>
-<form id="calc" onsubmit="return false">${f('cin', t.cin, 'type="date" required')}${f('cout', t.cout, 'type="date" required')}${f('guests', t.g, 'type="number" min="1" max="10" value="2"')}</form>
+<form id="calc" onsubmit="return false">${f('cin', t.cin, 'type="date" required')}${f('cout', t.cout, 'type="date" required')}${f('guests', t.g, 'type="number" min="1" max="10" value="2"')}<div class="cf-turnstile" data-sitekey="${BDS_TURNSTILE_SITEKEY}" data-action="quintica_reservation" data-theme="light"></div></form>
 <p role="status" aria-live="polite">${t.n}: <strong id="o-n">0</strong> · ${t.tot}: <strong id="o-t">0</strong></p>
 <p><a class="cta" id="pdf" href="/api/pre-voucher">${t.pdf}</a><a class="cta alt" id="wa" href="https://wa.me/${WHATSAPP_NUMBER}">${t.wa}</a></p>
 <script>(function(){var R=${NIGHTLY_RATE_CRC},W="${WHATSAPP_NUMBER}",g=function(i){return document.getElementById(i)};function u(){var a=new Date(g("cin").value),b=new Date(g("cout").value),n=Math.max(0,Math.round((b-a)/864e5))||0,p=Math.min(10,Math.max(1,+g("guests").value||1));g("o-n").textContent=n;g("o-t").textContent=(n*R).toLocaleString("es-CR");g("pdf").href="/api/pre-voucher?checkIn="+encodeURIComponent(g("cin").value)+"&checkOut="+encodeURIComponent(g("cout").value)+"&guests="+p;g("wa").href="https://wa.me/"+W+"?text="+encodeURIComponent("quinTICA San Carlos: "+g("cin").value+" -> "+g("cout").value+", "+p)}g("calc").addEventListener("input",u);u()})();</script></section>
