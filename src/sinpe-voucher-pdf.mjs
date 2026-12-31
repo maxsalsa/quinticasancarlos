@@ -5,8 +5,6 @@
  */
 
 import crypto from 'node:crypto';
-import fs from 'node:fs/promises';
-import path from 'node:path';
 
 export const MAX_GUEST_OCCUPANCY = 10;
 export const OFFICIAL_CHECK_IN_TIME = '15:00 (3:00 PM)';
@@ -274,6 +272,8 @@ const CSV_HEADER =
  * @param {object} entry
  */
 export async function appendQuinticaLedgerCsv(csvPath, entry = {}) {
+  const fs = await import('node:fs/promises');
+  const path = await import('node:path');
   const { sha256Seal, maskedGuestId } = generateQuinticaVoucherPdf(entry);
   const sinpeRef = String(entry.sinpeReference).trim();
   const resId = String(entry.reservationId).trim();

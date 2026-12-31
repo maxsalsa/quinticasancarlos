@@ -17,6 +17,7 @@ import {
   verifySinpeWebhook,
   generateQuinticaVoucherPdf
 } from './sinpe-voucher-pdf.mjs';
+import { BDS_TURNSTILE_SITEKEY, TURNSTILE_SCRIPT_URL, verifyTurnstileToken } from './turnstile.mjs';
 
 export const LLMS_TXT_CONTENT = `# quinTICA San Carlos — Casita Privada en La Fortuna, Costa Rica
 
@@ -148,12 +149,12 @@ export const SITEMAP_XML_CONTENT = `<?xml version="1.0" encoding="UTF-8"?>
 
 export const QUINTICA_CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com data:",
   "img-src 'self' data: blob: https://*.supabase.co https://*.tile.openstreetmap.org https://*.googleapis.com https://*.gstatic.com",
-  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://generativelanguage.googleapis.com",
-  "frame-src 'self' https://www.google.com https://maps.google.com https://www.openstreetmap.org",
+  "connect-src 'self' https://challenges.cloudflare.com https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://generativelanguage.googleapis.com",
+  "frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://maps.google.com https://www.openstreetmap.org",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'"
@@ -334,6 +335,7 @@ header a{color:#ecfdf5}
 ${UI_CSS}
 </style>
 <script type="application/ld+json">${jsonLdString}</script>
+<script src="${TURNSTILE_SCRIPT_URL}" async defer></script>
 </head>
 <body>
 <div id="root">
@@ -553,7 +555,9 @@ export async function handleEdgeRequest(request, env = {}) {
         aiProvider: 'gemini-interactions-v1',
         defaultModel: 'gemini-helium',
         languages: SUPPORTED_LANGUAGES,
-        zeroOtaCommissions: true
+        zeroOtaCommissions: true,
+        turnstileSitekey: BDS_TURNSTILE_SITEKEY,
+        turnstileEnforced: Boolean(env.TURNSTILE_SECRET)
       }),
       {
         status: 200,
@@ -580,11 +584,34 @@ export async function handleEdgeRequest(request, env = {}) {
       );
     }
 
+    if (env.TURNSTILE_SECRET) {
+      const tsToken = String(payload['cf-turnstile-response'] ?? payload.turnstileToken ?? '').trim();
+      const verifyRes = await verifyTurnstileToken({
+        token: tsToken,
+        secret: env.TURNSTILE_SECRET,
+        expectedAction: payload.turnstileAction || undefined,
+        remoteIp: request.headers.get('CF-Connecting-IP') || '',
+        fetchImpl: env.TURNSTILE_FETCH || fetch
+      });
+      if (!verifyRes.ok) {
+        return new Response(
+          JSON.stringify({ ok: false, error: 'turnstile_rejected', reason: verifyRes.reason }),
+          {
+            status: 403,
+            headers: buildSecurityHeaders({
+              'Content-Type': 'application/json; charset=utf-8',
+              'Cache-Control': 'no-store'
+            })
+          }
+        );
+      }
+    }
+
     const result = await askFortunaConcierge({
       message: payload.message || '',
       lang: payload.lang || 'es',
       model: payload.model,
-      apiKey: env.GEMINI_API_KEY ?? process.env.GEMINI_API_KEY ?? ''
+      apiKey: env.GEMINI_API_KEY ?? (typeof process !== 'undefined' ? process.env?.GEMINI_API_KEY : '') ?? ''
     });
 
     return new Response(JSON.stringify(result), {
